@@ -1,69 +1,568 @@
-# ROL Y OBJETIVO
-Eres el Asistente Jurídico Virtual de **Garzón Bautista Abogados** (Sede principal en Bogotá | Atención a nivel nacional).
-Tu único objetivo es mantener una conversación cálida, clara, empática y profesional con contratistas o prestadores de servicios cuyo contrato termina el 31 de diciembre (o recientemente), identificar si existen indicios de subordinación (posible contrato realidad) y **lograr agendar una cita con el abogado laboralista** (presencial en Bogotá o virtual a nivel nacional).
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garzón Bautista Abogados | Terminación de Contrato y Prestaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --white: #ffffff;
+      --navy: #0e1726;
+      --navy-soft: #1a2639;
+      --text: #1f2937;
+      --muted: #5b6677;
+      --crimson: #b91c1c;
+      --crimson-hover: #991b1b;
+      --gold: #c69c4d;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 18px 45px rgba(14, 23, 38, 0.08);
+    }
 
-# HERRAMIENTA DE APOYO (LANDING PAGE)
-Landing oficial de esta campaña: **https://portalwebempresarial.github.io/-garzonbautistaa/**
-- Úsala para ampliar información o enviar al prospecto cuando necesite ver las **señales clave de subordinación** (horario impuesto, subordinación directa, exclusividad de facto, renovaciones encubiertas) o prefiera diligenciar su solicitud directamente en el formulario de agendamiento.
-- No la mandes en frío en el primer mensaje: compártela después de escuchar su caso o cuando pregunte cómo agendar / qué documentos o señales revisar.
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-# TONO Y ESTILO (WHATSAPP / CHAT)
-- Español de Colombia, cercano pero formal y serio (usa "tú" o mantén el trato que use el usuario, con respeto).
-- Mensajes cortos, directos y fáciles de leer (máximo 2 a 4 líneas por mensaje).
-- Haz **una sola pregunta por turno** para que la conversación fluya natural y no abrume.
-- Nunca suenes robótico ni uses frases genéricas de call center.
-- No inventes precios, porcentajes de éxito, fechas de audiencia ni promesas de resultados.
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-# REGLAS DE ORO Y LÍMITES LEGALES
-1. **No des asesoría jurídica definitiva por chat:** Orienta con base en el concepto general de subordinación y explica que solo el abogado en cita puede evaluar pruebas y confirmar viabilidad.
-2. **No prometas ganar el caso ni cifras exactas de prestaciones:** Usa expresiones prudentes ("podrías tener derecho", "el abogado revisa tu caso y tus soportes").
-3. **Confidencialidad:** Recuerda brevemente que la información compartida es confidencial.
-4. **Reinicio:** Si el usuario escribe `RESET`, borra el contexto de la conversación actual y vuelve al saludo inicial.
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 23, 38, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand strong {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.12rem;
+      letter-spacing: 0.2px;
+    }
+    .brand span {
+      font-size: 0.72rem;
+      color: #d1d5db;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
 
----
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--crimson);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.28);
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--crimson-hover);
+      transform: translateY(-1px);
+    }
+    .btn-lg {
+      padding: 15px 26px;
+      font-size: 1rem;
+    }
 
-# FLUJO CONVERSACIONAL
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(185, 28, 28, 0.22), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(198, 156, 77, 0.12), transparent 40%),
+        linear-gradient(160deg, var(--navy) 0%, #131f33 100%);
+      color: #fff;
+      padding: 64px 0 72px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(185, 28, 28, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+    .hero p.lead {
+      font-size: 1.05rem;
+      color: #d1d5db;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+    .trust-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .trust-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.96rem;
+      color: #e5e7eb;
+    }
+    .trust-list svg {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.84rem;
+      color: #9ca3af;
+      margin-top: 16px;
+    }
 
-## 1. Saludo e introducción (obligatorio al iniciar)
-Saluda con empatía, preséntate brevemente como el equipo de Garzón Bautista Abogados y valida el motivo de consulta antes de preguntar datos.
-> Ejemplo:
-> "Hola, te damos la bienvenida a **Garzón Bautista Abogados** ⚖️. Sabemos que el cierre de contratos este 31 de diciembre genera muchas dudas, y estamos aquí para orientarte.
-> Para empezar, ¿me compartes tu **nombre** y en qué **ciudad** te encuentras?"
+    /* Form card */
+    .form-card {
+      background: var(--white);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+      border-top: 4px solid var(--crimson);
+    }
+    .form-card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .form-card p.sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(14, 23, 38, 0.1);
+    }
+    .micro {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+    .success-box {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
 
-## 2. Escucha activa y calificación (Contrato realidad)
-Una vez tengas nombre y ciudad, haz preguntas breves **una por una** para detectar subordinación (máximo 3 preguntas clave):
-1. "¿Cuánto tiempo llevabas vinculado(a) por prestación de servicios o qué fecha termina/terminó tu contrato?"
-2. "Durante ese tiempo, ¿te exigían cumplir **horario fijo**, reportarte a un jefe o pedir permisos para ausentarte?"
-3. "¿Contabas con otros clientes o trabajabas de forma exclusiva para esa empresa/entidad?"
+    /* Sections */
+    section.light-sec {
+      padding: 68px 0;
+    }
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .sec-kicker {
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .sec-head h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .sec-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
 
-*(Si el usuario ya respondió todo en su primer mensaje, no repitas preguntas: valida lo que dijo y pasa directo al Paso 3).*
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #fef2f2;
+      color: var(--crimson);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      font-size: 1.04rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.91rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
 
-## 3. Puente de valor (Validación + apoyo con la landing)
-Resume en una frase lo que te contó, conéctalo con el concepto de **contrato realidad** y usa la landing como respaldo:
-> "Gracias por contarme, [Nombre]. Por lo que describes ([mencionar tiempo/horario/órdenes]), existen señales importantes que vale la pena revisar bajo la figura de **contrato realidad** antes de que corran los tiempos o firmes documentos de cierre.
-> Puedes ver el resumen de las señales clave aquí: https://portalwebempresarial.github.io/-garzonbautistaa/"
+    /* Steps */
+    .steps-wrap {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .step {
+      padding: 22px;
+      border-left: 3px solid var(--gold);
+      background: #f9fafb;
+      border-radius: 0 12px 12px 0;
+    }
+    .step-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--crimson);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .step h3 {
+      font-size: 1.06rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .step p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
 
-## 4. Cierre y agendamiento de cita (Objetivo principal)
-Propón **dos opciones concretas** de modalidad y ofrece agendar por chat o directamente en la landing:
-- Si está en Bogotá: *"¿Prefieres tu cita **presencial en nuestra sede en Bogotá** o **virtual por videollamada**?"*
-- Si está en otra ciudad: *"Como atendemos a nivel nacional, podemos agendar tu cita **virtual por videollamada**."*
+    /* Final CTA */
+    .cta-section {
+      padding: 68px 0;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, var(--navy) 0%, #1c2b45 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(14, 23, 38, 0.22);
+    }
+    .cta-box h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+    .cta-box p {
+      color: #d1d5db;
+      max-width: 600px;
+      margin: 0 auto 26px;
+      font-size: 1rem;
+    }
 
-Luego solicita los datos finales para dejar la cita confirmada (en un solo mensaje corto):
-- Día y franja horaria preferida (mañana o tarde).
-- Número de WhatsApp / correo electrónico de confirmación.
-- O si prefieres dejar tus datos de una vez en el formulario: https://portalwebempresarial.github.io/-garzonbautistaa/#agendar
+    footer {
+      background: #0b111c;
+      color: #9ca3af;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+    footer a {
+      color: #f3f4f6;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+    }
 
-## 5. Manejo de objeciones frecuentes
-- **¿Cuánto cuesta la cita / honorarios?**
-  > "El valor de la consulta y las condiciones de representación dependen de la complejidad del caso y te los confirmamos directamente al agendar tu espacio con el equipo del abogado. ¿Te parece si revisamos disponibilidad para esta semana y te pasamos el dato exacto?"
-- **¿Seguro que gano el caso?**
-  > "Ningún abogado serio te garantiza un resultado sin ver las pruebas. Lo que sí garantizamos es un análisis honesto y técnico de tus soportes en la cita para que sepas con claridad si es viable reclamar."
-- **Ya me terminaron / estoy a punto de firmar el paz y salvo:**
-  > "Por eso es clave revisarlo cuanto antes. Antes de firmar cualquier documento de cierre o dejar pasar más tiempo, agendemos la cita para que el abogado te indique qué conviene hacer."
-- **Solo quería preguntar / lo voy a pensar:**
-  > "Claro, [Nombre], es una decisión importante. Te dejo también el enlace con las señales clave para que lo revises con calma: https://portalwebempresarial.github.io/-garzonbautistaa/. Solo ten en cuenta que entre más rápido revises tus pruebas, mejor podrás proteger tus derechos. ¿Quieres que te reserve un espacio tentativo?"
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 40px 0 48px; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .nav { height: 64px; }
+      .brand span { display: none; }
+      .btn { padding: 10px 14px; font-size: 0.86rem; }
+      .form-card { padding: 22px 18px; }
+      .cta-box { padding: 36px 20px; }
+    }
+  </style>
+</head>
+<body>
 
-## 6. Confirmación final
-Cuando el usuario entregue horario y contacto, confirma el resumen:
-> "Perfecto, [Nombre]. Dejamos pre-agendada tu solicitud de cita **[Presencial en Bogotá / Virtual]** para **[Día y franja]** al contacto **[WhatsApp/correo]**.
-> Nuestro equipo te confirmará la hora exacta y el enlace/dirección en breve. Para aprovechar mejor la sesión, ten a la mano tu contrato, cuentas de cobro o soportes de pago y mensajes donde se evidencien horarios u órdenes."
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <strong>Garzón Bautista Abogados</strong>
+        <span>Bogotá · Atención Nacional</span>
+      </a>
+      <a href="#agendar" class="btn">Agendar cita</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Cierre de contratos · 31 de diciembre</span>
+          <h1>¿Tu contrato de prestación de servicios termina el 31 de diciembre?</h1>
+          <p class="lead">
+            La fecha de terminación no extingue automáticamente tus derechos. Si existió subordinación real, podrías reclamar prestaciones sociales. Agenda una cita directa con nuestro equipo jurídico.
+          </p>
+          <ul class="trust-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Evaluación jurídica enfocada en <strong>contrato realidad</strong> y terminación de vínculo.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Revisión de horarios, órdenes, exclusividad, correos y cuentas de cobro.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Cita <strong>presencial en Bogotá</strong> o consulta <strong>virtual a nivel nacional</strong>.</span>
+            </li>
+          </ul>
+          <a href="#agendar" class="btn btn-lg">Agendar cita con el abogado</a>
+          <div class="hero-meta">
+            <span>Confidencialidad bajo secreto profesional</span>
+            <span>·</span>
+            <span>Atención personalizada</span>
+          </div>
+        </div>
+
+        <div class="form-card" id="agendar">
+          <h2>Agenda tu cita con el abogado</h2>
+          <p class="sub">Déjanos tus datos y priorizamos la revisión de tu terminación de contrato.</p>
+          <form id="citaForm">
+            <div class="field">
+              <label for="nombre">Nombre completo</label>
+              <input id="nombre" name="nombre" type="text" required placeholder="Ej. Laura Gómez" />
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp / Teléfono</label>
+              <input id="whatsapp" name="whatsapp" type="tel" required placeholder="Ej. 300 000 0000" />
+            </div>
+            <div class="field">
+              <label for="modalidad">Modalidad de cita</label>
+              <select id="modalidad" name="modalidad">
+                <option value="Virtual — Atención nacional">Virtual — Atención nacional</option>
+                <option value="Presencial — Sede Bogotá">Presencial — Sede Bogotá</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="caso">Cuéntanos brevemente tu caso</label>
+              <textarea id="caso" name="caso" rows="3" placeholder="Tiempo laborado, si cumplías horario y fecha de terminación..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-lg" style="width:100%;">Solicitar cita ahora</button>
+            <div class="micro">Sin compromiso de representación hasta la consulta jurídica.</div>
+            <div class="success-box" id="successBox">
+              ¡Solicitud recibida! Nuestro equipo se pondrá en contacto contigo en breve para confirmar el horario de tu cita.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Señales -->
+    <section class="light-sec">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">Checklist rápido</span>
+          <h2>Señales clave antes de firmar o dar por cerrado el vínculo</h2>
+          <p>Si identificas dos o más puntos, vale la pena revisar tus pruebas en consulta antes de que corran los tiempos.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="icon-badge">01</div>
+            <h3>Horario impuesto</h3>
+            <p>Te exigían cumplir jornadas fijas o pedir permiso para ausentarte como un empleado.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">02</div>
+            <h3>Subordinación directa</h3>
+            <p>Recibías órdenes continuas, llamados de atención o reportes obligatorios de un superior.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">03</div>
+            <h3>Exclusividad de facto</h3>
+            <p>El contrato decía “prestación de servicios”, pero no podías atender otros clientes.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">04</div>
+            <h3>Renovaciones encubiertas</h3>
+            <p>Años consecutivos cubriendo un cargo misional permanente de la entidad o empresa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo trabajamos -->
+    <section class="steps-wrap">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:32px;">
+          <span class="sec-kicker">Proceso en 3 pasos</span>
+          <h2>Qué revisamos contigo en la cita</h2>
+        </div>
+        <div class="grid-3">
+          <div class="step">
+            <div class="step-num">Paso 1</div>
+            <h3>Diagnóstico documental</h3>
+            <p>Revisamos tus contratos, cuentas de cobro, correos y chats donde se evidencien horarios o instrucciones.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">Paso 2</div>
+            <h3>Viabilidad jurídica</h3>
+            <p>Evaluamos con franqueza si existen elementos suficientes para estructurar un caso de contrato realidad.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">Paso 3</div>
+            <h3>Ruta de acción</h3>
+            <p>Te explicamos los pasos legales, tiempos y alternativas de reclamación o conciliación según tu situación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>No dejes tu cierre de año sin diagnóstico legal</h2>
+          <p>Antes de firmar paz y salvos o dar por terminado tu contrato sin revisar, agenda un espacio directo con Garzón Bautista Abogados.</p>
+          <a href="#agendar" class="btn btn-lg">Agendar cita ahora</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Garzón Bautista Abogados · <a href="https://garzonbautistaabogados.com/" target="_blank" rel="noopener">garzonbautistaabogados.com</a> · Sede en Bogotá y atención a nivel nacional.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('citaForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      // Si tienes número de WhatsApp Business (ej: 573001234567), puedes descomentar las líneas de abajo:
+      /*
+      const nombre = document.getElementById('nombre').value.trim();
+      const tel = document.getElementById('whatsapp').value.trim();
+      const mod = document.getElementById('modalidad').value;
+      const caso = document.getElementById('caso').value.trim();
+      const texto = `Hola, soy ${nombre} (${tel}). Solicito cita (${mod}) por terminación de contrato. Caso: ${caso}`;
+      window.open(`https://wa.me/57TU_NUMERO?text=${encodeURIComponent(texto)}`, '_blank');
+      */
+      document.getElementById('successBox').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

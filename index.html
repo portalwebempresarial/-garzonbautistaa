@@ -1,1 +1,205 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garzón Bautista Abogados | Cierre de Contrato y Prestaciones Sociales</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --surface: #171c22;
+      --surface-2: #1f2630;
+      --text: #f4f5f7;
+      --muted: #b5bec9;
+      --accent: #c82828;
+      --accent-hover: #a91e1e;
+      --gold: #d6b36a;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(15,18,22,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 12px;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.2px; font-size: 1rem; }
+    .brand span { color: var(--gold); font-weight: 500; font-size: 0.85rem; margin-left: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent); color: #fff; text-decoration: none;
+      font-weight: 700; border: none; border-radius: 8px; cursor: pointer;
+      padding: 12px 20px; font-size: 0.95rem; transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-lg { padding: 15px 26px; font-size: 1.02rem; }
+    .hero {
+      padding: 64px 0 52px;
+      background: radial-gradient(circle at 80% 20%, rgba(200,40,40,0.18), transparent 50%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 36px; align-items: start; }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(200,40,40,0.18); border: 1px solid rgba(200,40,40,0.45);
+      color: #ff9c9c; font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; margin-bottom: 16px; }
+    .lead { color: var(--muted); font-size: 1.08rem; margin-bottom: 24px; }
+    .bullets { list-style: none; display: grid; gap: 10px; margin-bottom: 28px; }
+    .bullets li { color: var(--text); font-size: 0.96rem; }
+    .bullets li::before { content: "⚖️ "; }
+    .card-form {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .card-form h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .card-form p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 0.95rem; margin-bottom: 12px;
+    }
+    .micro { font-size: 0.78rem; color: var(--muted); margin-top: 10px; text-align: center; }
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    h2.sec-title { font-size: 1.65rem; margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); margin-bottom: 28px; max-width: 680px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .box h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--gold); }
+    .box p { color: var(--muted); font-size: 0.92rem; }
+    .cta-band {
+      text-align: center; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 40px 24px;
+    }
+    footer { padding: 28px 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
+    footer a { color: var(--text); }
+    .msg-ok {
+      display: none; margin-top: 12px; padding: 12px; border-radius: 8px;
+      background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.4); color: #bbf7d0;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .brand span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Garzón Bautista Abogados <span>Bogotá · Atención Nacional</span></div>
+      <a class="btn" href="#agendar">Agendar cita</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Cierre de contratos · 31 de diciembre</div>
+          <h1>¿Tu contrato de prestación de servicios termina el 31 de diciembre?</h1>
+          <p class="lead">
+            La fecha de terminación no extingue automáticamente tus derechos. Si existió subordinación real,
+            podrías reclamar prestaciones sociales. Agenda una cita directa con nuestro equipo jurídico.
+          </p>
+          <ul class="bullets">
+            <li>Evaluación enfocada en <strong>contrato realidad</strong> y terminación de vínculo.</li>
+            <li>Revisión de horarios, órdenes, exclusividad y soportes de pago.</li>
+            <li>Cita presencial en <strong>Bogotá</strong> o consulta virtual a nivel nacional.</li>
+          </ul>
+          <a class="btn btn-lg" href="#agendar">Agendar cita con el abogado</a>
+        </div>
+
+        <div class="card-form" id="agendar">
+          <h2>Agenda tu cita con el abogado</h2>
+          <p>Déjanos tus datos y priorizamos la revisión de tu terminación de contrato.</p>
+          <form id="citaForm">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" required placeholder="Ej. Laura Gómez" />
+
+            <label for="whatsapp">WhatsApp / Teléfono</label>
+            <input id="whatsapp" name="whatsapp" type="tel" required placeholder="Ej. 300 000 0000" />
+
+            <label for="modalidad">Modalidad de cita</label>
+            <select id="modalidad" name="modalidad">
+              <option value="Virtual (Nacional)">Virtual — Atención nacional</option>
+              <option value="Presencial (Bogotá)">Presencial — Sede Bogotá</option>
+            </select>
+
+            <label for="caso">¿Qué ocurrió con tu contrato?</label>
+            <textarea id="caso" name="caso" rows="3" placeholder="Indica tiempo laborado, si cumplías horario y si te notificaron terminación..."></textarea>
+
+            <button class="btn btn-lg" style="width:100%" type="submit">Confirmar solicitud de cita</button>
+            <div class="micro">Confidencialidad jurídica · Sin compromiso de representación hasta la cita.</div>
+            <div class="msg-ok" id="msgOk">Solicitud registrada. Conecta este formulario a tu CRM, calendario o WhatsApp Business para confirmar la hora exacta.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="sec-title">Señales clave antes de firmar o dar por cerrado el vínculo</h2>
+        <p class="sec-sub">Si marcas dos o más puntos, vale la pena llevar tus pruebas a consulta antes de que corran los tiempos.</p>
+        <div class="grid-4">
+          <div class="box">
+            <h3>Horario impuesto</h3>
+            <p>Te exigían cumplir jornadas fijas o pedir permiso para ausentarte como un empleado.</p>
+          </div>
+          <div class="box">
+            <h3>Subordinación directa</h3>
+            <p>Recibías órdenes continuas, llamados de atención o reportes obligatorios de un superior.</p>
+          </div>
+          <div class="box">
+            <h3>Exclusividad de facto</h3>
+            <p>El contrato decía “prestación de servicios”, pero no podías atender otros clientes.</p>
+          </div>
+          <div class="box">
+            <h3>Renovaciones encubiertas</h3>
+            <p>Años consecutivos cubriendo un cargo misional permanente de la entidad o empresa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container cta-band">
+        <h2 class="sec-title">No dejes tu cierre de año sin diagnóstico legal</h2>
+        <p class="sec-sub" style="margin:0 auto 22px;">
+          Revisa contratos, cuentas de cobro, correos y chats de asignación en una sesión enfocada en tu salida.
+        </p>
+        <a class="btn btn-lg" href="#agendar">Agendar cita ahora</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Garzón Bautista Abogados · <a href="https://garzonbautistaabogados.com/" target="_blank" rel="noopener">garzonbautistaabogados.com</a> · Sede en Bogotá y atención nacional.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('citaForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('msgOk').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
